@@ -447,9 +447,16 @@ export function WorkspaceListItem({
 						{(showBranchSubtitle || pr) && (
 							<div className="flex items-center gap-2 text-[11px] w-full">
 								{showBranchSubtitle && (
-									<span className="text-muted-foreground/60 truncate font-mono leading-tight">
-										{branch}
-									</span>
+									<Tooltip delayDuration={500}>
+										<TooltipTrigger asChild>
+											<span className="text-muted-foreground/60 truncate font-mono leading-tight">
+												{branch}
+											</span>
+										</TooltipTrigger>
+										<TooltipContent side="bottom" align="start">
+											{branch}
+										</TooltipContent>
+									</Tooltip>
 								)}
 								{pr && (
 									<WorkspaceStatusBadge
